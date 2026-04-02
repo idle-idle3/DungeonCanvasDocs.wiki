@@ -3,6 +3,9 @@ Welcome to the DungeonCanvasDocs wiki!
 # Features List
 This addon contains 4 docks. Recommended to use this addon with two monitors. Recommended to use this plugin in Top Orthogonal mode. (Num Pad 7)
 
+# Limitations
+This addon is intended for DungeonCrawling Games that use 2D tiles in a 3D space. All cells are drawn in the XZ plane (0 - Boundary)
+
 * DungeonCanvas Dock
 * Rules Dock
 * Tile Palette Dock
@@ -87,6 +90,51 @@ Tools will be hidden in the inactive state.
 * tileName: Name of selected tile
 * Tilesets: Tilesets and bitmask value where the scene file belongs. The order is decided by the ordering of presets in TilePalette Dock. This order is only updated after restarting editor.
 * TileLayers: Groups that the cell belongs to.
+* TileImage: Display the image of the first tileset that the cell belongs. If a cell does not belong to a tileset then it will be displayed as '?' instead.
+
+#### Cell Utility Panel
+Quick utilities for managing cells.
+* Lock/Unlock Cell
+* Tile Conversion: If the scene belongs to a tileset, then switch to the corresponding cell in its tileset.
+* Auto-enclose: Converts the cell into so that non-walkable areas are walled off.
+* Delete Cell - Removes Cell
+* Set Camera Position - Sets the camera position for the Quick Preview
+
+#### Search BitMask Tab
+* Allows searching of Bitmask to replace cell. Read https://www.boristhebrave.com/permanent/24/06/cr31/stagecast/wang/intro.html for more information regarding possible combinations. Editor contains suggestions for which cell to replace.
+<img width="1148" height="1058" alt="image" src="https://github.com/user-attachments/assets/e433deec-7ddd-4068-b76e-b420e39ed4f8" />
+
+
+#### Movement Control Tab
+* Tab for quick access to grid based movement
+* Movement in 4 directions and UP/Down on the Y Axis
+* Rotation - Creates a new cell based on its rotated bitmask. Set 'Free' to freely rotate the the object.
+* Clone - Creates a duplicate of the cell created in the given direction
+* Door Convert - Removes an edge from the selected cell and then places a door based on the currently selected door cell in the "Door" collections within the Tile Palette
+* Fixed Position Transform - Sets the cell at the given position
+
+#### Quick Adjustment Options
+Miscellaneous Options to adjust cell position
+* Set Cell Position to Zero
+* Align to grid if a cell is not aligned properly instead of manually setting values in the inspector.
+
+#### Extra Clone Options
+Miscellaneous Options for cloning cells. Mostly with continuous filling until a boundary is hit. Options for ignore boundary refer to the tool's local settings and not the plugin's actual boundary.
+
+#### Selection Options
+##### Grouping Options
+Parenting options for selected Cells.
+* Group Selected to Node3D: Moves all selected cells under a new node3d
+* Reparent to Root: Moves all selected cells to be parented the scene root node 
+* Merge Cells: Parents all of the selected cells to the parent of the first found neighbor.
+* Separate Cells: Removes selected cells from their parents and moves them to the root.
+
+Warning: Cells that are grouped inside of a packedscene cannot be modified with these functions.
+
+#### Scene Utils:
+* Unpack Selected Scenes: Converts the scene to "Set Scene as Local"
+* Save Selected as New Scene: Resaves the scene. Useful if you want to push group changes onto the cell scene itself without needing to open it. However, this requires a restart to work.
+
 
 ### Tileset Editor
 Contains utilities to help with creating tilesets along with editing existing.
