@@ -18,6 +18,21 @@ Please configure
 <img width="1202" height="134" alt="dock1" src="https://github.com/user-attachments/assets/38162b67-cf77-4489-954b-c3e03bdeab75" />
 
 
+# Getting Started:
+This tool extensively uses Wang Tilesets so you will need to first create a tileset in order to begin. The addon primarily works with .tscn files and no other formats.
+
+Open the TileEditor Tab in the DungeonCanvas Dock.
+
+In the TileEditor Tab, you have multiple options.
+1. Open the Tile Generator for Blob Sets. Place Accordingly and the plugin will generate tileset scenes 
+2. Open the Tile Generator for Edge Sets Place Accordingly and the plugin will generate tileset scenes 
+3. Place all tile scenes and autodetect bit mask based on physics collision and save the preset file
+4. Manually add bitmasks and save the preset file.
+
+For option 3 and 4, remember to select the correct tileset type from the bit mask editor before you save.
+
+Afterwards, reload the editor for the addon or add the preset from the tile palette to see the newly created preset. You can add assets to collections for general use and add door scenes to "Doors" collection.
+
 
 # Docks
 
@@ -221,7 +236,7 @@ Tileset files are saved to the tile path found in global settings. You will need
 A control panel for the rules used for the automapper. You can disable, enable or move rule collections around. See Rules for more information regarding matching options.
 
 # Layers
-A control panel for the groups used in the project. You can adjust opacity, visible and lock all cells within the group. Any non-system groups cells can be added here. Note: This panel is global across the workspace and cannot be set locally. Deleted layers will not affect any cells.
+A control panel for the groups used in the project. You can adjust opacity, visible and lock all cells within the group. Any non-system groups cells can be added here. Note: This panel is global across the workspace and cannot be set locally. Deleted layers will not affect any cells. Layers contains a utility to tell if there are multiple cells that are existing in the scene at the same location.
 
 # TilePalette
 A control panel for managing cell painting Options.
@@ -229,6 +244,8 @@ A control panel for managing cell painting Options.
 * Doors: This is a special collection that is used by the door convert. The selected cell is used for that utility.
 * Collections: Randomly assorted scene files go here.
 * Group: A special option that allows easy assignment of groups to nodes.
+
+While you can place assets using the tile palette, you cannot freely transform objects on the cell as it will always be on the center. It is recommended to use a separate asset placer addon for that purpose.
 
 # Rule Matching
 * Create a new rule from the rule editor and then press edit rule to open the DungeonRuleEditor scene. You will need at least one RuleEditorBranch that starts with 'input' and 'output' in order for the automapper to work. Multiple inputs and outputs are allowed for easier organization and are processed by tree order. Nested branches are ignored. The Automapper accepts inputs of RuleTileMatch and creates the outputs if the input conditions are valid. Rules are based on the logic of the RuleTileMatch tile and its local position in the DungeonRuleEditor Scene. The class script adjusts opacity based on the currently selected branch.
