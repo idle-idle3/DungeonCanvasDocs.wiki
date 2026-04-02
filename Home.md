@@ -231,15 +231,22 @@ A control panel for managing cell painting Options.
 * Group: A special option that allows easy assignment of groups to nodes.
 
 # Rule Matching
-* Create a new rule from the rule editor and then press edit rule to open the DungeonRuleEditor scene to edit your rule. You will need at least one InputRuleBranch that starts with 'input' and 'output' in order for the automapper to work. Multiple inputs and outputs are allowed for easier organization and are processed by tree order. Nested branches are ignored.
+* Create a new rule from the rule editor and then press edit rule to open the DungeonRuleEditor scene. You will need at least one RuleEditorBranch that starts with 'input' and 'output' in order for the automapper to work. Multiple inputs and outputs are allowed for easier organization and are processed by tree order. Nested branches are ignored. The Automapper accepts inputs of RuleTileMatch and creates the outputs if the input conditions are valid. Rules are based on the logic of the RuleTileMatch tile and its local position in the DungeonRuleEditor Scene. The class script adjusts opacity based on the currently selected branch.
 
-You have the following nodes to match a rule:
-* Single Tile Match
-* Empty Tile Match
-* Clear Tile
-* Fill Tile
-* Random Tile
-* Contains Tile
-* Not Decorator Tile
+
+You have the following (RuleTileMatch) nodes to match a rule:
+
+## Input
+* Single Tile Match - Used for Input/Output. Returns True if the Child Scene of the cell matches. This node is optional but can used if better clarity.
+* Any Tile Match - Used for Input. Returns True if there exists a cell with the defined group
+* Empty Tile Match - Used for Input. Returns True if an object does not exist for a group in its current location
+* Contains Tile - Used for Input. Returns True if the cell matches a child scene.
+## Output
+* Clear Tile - Used for Output. Removes cell based on its position. By default it clears everything at its position, can be set to clear cell of a particular group.
+* Fill Tile - Used for Output. Continuously creates cells towards a given direction 
+* Random Tile - Used for Output. Creates a copy of a random child cell.
+## Decorator
+* Not Decorator Tile - Inverts an Input Rule Condition
+
 
 The following nodes will match the topmost group assigned to them otherwise defaults to 'dungeon cell'
