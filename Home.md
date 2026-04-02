@@ -186,7 +186,7 @@ Replaces the cell with a cell from the current tileset. Useful for changing the 
 
 #### Edge Erase/Edge Brush Tool
 Requires a tileset to be selected.
-A specialized tool useful for creating mazes. It works like an autotile algorithm versus directly placing edges.
+A specialized tool useful for creating mazes. It works like an autotile algorithm versus directly placing edges. Compatible with automap.
 
 #### Square Tool
-Paints a square based on the length using the selected cell from the tile palette
+Paints a square based on the length using the selected cell from the tile palette. Compatible with automap.
