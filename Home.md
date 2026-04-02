@@ -135,6 +135,58 @@ Warning: Cells that are grouped inside of a packedscene cannot be modified with 
 * Unpack Selected Scenes: Converts the scene to "Set Scene as Local"
 * Save Selected as New Scene: Resaves the scene. Useful if you want to push group changes onto the cell scene itself without needing to open it. However, this requires a restart to work.
 
+#### Grid Settings
+Handles changes to the grid. Lines, numbers and line thickness can be adjusted here. Note: If the thickness is too low then the lines will not render when the camera is located far away.
+
+#####Settings
+* Global Limits: Use Global limits found in the the global settings
+* Use Local: Update the limits to the current "DUNGEON_CELL" group found in the scene.
+* Use Defined: Uses user defined settings for the grid
+
+The grid does not automatically update and must be reloaded to show changes. These settings will affect the limits of how some brushes work.
+
+#### Pathing
+Connects two selected cells using A* Star Algorithm. Contains extra settings to adjust diagonal cells and A* Star Settings. This tool uses the currently active tileset in the tilepalette.
+
+Autoenclosure runs after the path has been created and attempts to block unwalkable areas.
+
+#### Automap
+Enables automapping when cells are drawn using painting tools. 
+
+Settings:
+* Match Only - Matches the cell and does not feed newly created cells back into the automapper.
+* Match Created - Matches the cell along with feeding newly created cells into the automapper.
+* Recursion - Matches the cell, upon failure if a cell does not match, attempt to match the cell paired together with its neighbor. Newly Created Cells are feed back into the automapper.
+
+Run Auto Map All - Ensure the automapper feeding all of the cells belonging to the 'Dungeon Cell' system group. Note: This operation is very slow.
 
 ### Tileset Editor
 Contains utilities to help with creating tilesets along with editing existing.
+
+### Palette Tools
+
+#### Paint Tool:
+Allows painting of the currently selected cell in the tile palette. Compatible with automap.
+
+#### AutoTile:
+Requires a tileset to be selected. Allows painting of a cell where it automatically updates based on its neighbors. This is useful for making wide open rooms. This is closely related to Godot's Terrains but multiple terrains' are not supported. Compatible with automap.
+
+#### Bucket Fill:
+Fills the area the current cell from the tile palette. Compatible with automap.
+
+#### Line Tool:
+Draws a line based on two points. Compatible with automap.
+
+#### Erase Tool.
+Deletes a cell. Incompatible with automap.
+
+#### Style Brush
+Requires a tileset to be selected.
+Replaces the cell with a cell from the current tileset. Useful for changing the style of tilesets. Compatible with automap.
+
+#### Edge Erase/Edge Brush Tool
+Requires a tileset to be selected.
+A specialized tool useful for creating mazes. It works like an autotile algorithm versus directly placing edges.
+
+#### Square Tool
+Paints a square based on the length using the selected cell from the tile palette
