@@ -2,14 +2,15 @@ Welcome to the DungeonCanvasDocs wiki!
 
 # Features List
 This addon contains 4 docks. Recommended to use this addon with two monitors. Recommended to use this plugin in Top Orthogonal mode. (Num Pad 7)
-
-# Limitations
-This addon is intended for DungeonCrawling Games that use 2D tiles in a 3D space. All cells are drawn in the XZ plane (0 - Boundary)
-
 * DungeonCanvas Dock
 * Rules Dock
 * Tile Palette Dock
 * Layers Dock
+
+# Limitations
+This addon is intended for DungeonCrawling Games that use 2D tiles in a 3D space. All cells are drawn in the XZ plane (0 - Boundary)
+
+
 
 # Important
 Please configure 
@@ -165,6 +166,12 @@ Contains utilities to help with creating tilesets along with editing existing.
 
 ### Palette Tools
 
+Important!
+By default, most tools will attempt to erase existing cells but if a cell is nested under a packedscene as a collection of multiple cells. Godot will delete the cell from the editor but the cell will appear again once when the scene is reloaded. To get around this, it is recommended to "Set Scene to Local" on all nested scenes that contain multiple dungeon cells before you begin editing. A "Unwrap Nested" option exists for most tools to automate this process but is limited to a nesting depth of 1. (A cell that is a grandchild will fail.) The unwrap functionality is achieved by a hack rather than something that is officially present in the Godot API so I can't guaranteed stability for cells that very nested.
+
+You can use the duplicate cells option in the layer display to detect where multiple cells might be located.
+
+
 #### Paint Tool:
 Allows painting of the currently selected cell in the tile palette. Compatible with automap.
 
@@ -190,3 +197,49 @@ A specialized tool useful for creating mazes. It works like an autotile algorith
 
 #### Square Tool
 Paints a square based on the length using the selected cell from the tile palette. Compatible with automap.
+
+# Tileset Editor
+Tool to help with generation of tileset. The addon suports only two tileset types (2x2 Edge Sets and 3x3 (Minimal Blob Sets). Please Read https://www.boristhebrave.com/permanent/24/06/cr31/stagecast/wang/intro.html For more information regarding Wang Tilesets.
+
+The addon expects bitmask to be set in the following style.
+* ON-BIT: Walkable Areas
+* OFF-BIT:Walls
+
+Two generator scripts exist to help with the automation of the necessary tilesets for the addon. You need to bring your scenes together and place them accordingly. There is no functionality to autoplace scenes for a cell. The Addon requires all cells to be the length as the cell size. All Cells should be centered at 0,0,0 Locally as recommended by Godot.
+
+If you already have existing scenes, you can manually assign bitmasks to your scenes with the help of the bit mask editor. You will need to set the correct tileset type before you start. You can also set it manually by adding the 'bit_mask' Meta property to each cell. 
+
+Use the Editor Tab if you want to add multiple cells to a bitmask value. The generator tab will typically create a new tileset.
+
+To bulk add groups to a cell, add the groups via the groups tab via inspector and then hit save selected scene to local. This will push the groups onto the scene locally but you will need to restart the editor to see the changes.
+
+The addon will give a warning if you are missing any cells with a certain bitmask.
+
+Tileset files are saved to the tile path found in global settings. You will need to reload the palette to see the tileset.
+
+# Rules
+A control panel for the rules used for the automapper. You can disable, enable or move rule collections around. See Rules for more information regarding matching options.
+
+# Layers
+A control panel for the groups used in the project. You can adjust opacity, visible and lock all cells within the group. Any non-system groups cells can be added here. Note: This panel is global across the workspace and cannot be set locally. Deleted layers will not affect any cells.
+
+# TilePalette
+A control panel for managing cell painting Options.
+* Tileset: Displays all tilesets found with the project. The active tab represents the current selected scene.
+* Doors: This is a special collection that is used by the door convert. The selected cell is used for that utility.
+* Collections: Randomly assorted scene files go here.
+* Group: A special option that allows easy assignment of groups to nodes.
+
+# Rule Matching
+* Create a new rule from the rule editor and then press edit rule to open the DungeonRuleEditor scene to edit your rule. You will need at least one InputRuleBranch that starts with 'input' and 'output' in order for the automapper to work. Multiple inputs and outputs are allowed for easier organization and are processed by tree order. Nested branches are ignored.
+
+You have the following nodes to match a rule:
+* Single Tile Match
+* Empty Tile Match
+* Clear Tile
+* Fill Tile
+* Random Tile
+* Contains Tile
+* Not Decorator Tile
+
+The following nodes will match the topmost group assigned to them otherwise defaults to 'dungeon cell'
