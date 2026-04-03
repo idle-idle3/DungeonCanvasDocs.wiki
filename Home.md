@@ -19,17 +19,17 @@ Please configure
 
 
 # Getting Started:
-This tool extensively uses Wang Tilesets so you will need to first create a tileset in order to begin. The addon primarily works with .tscn files and no other formats.
+This tool extensively uses Wang Tilesets so you will need to first create a tileset in order to begin. The addon primarily works with .tscn files and no other formats. Groups are extensively used in the project. The most important group is DUNGEON_CELL as that allows addon to determine what is a cell. The name of core system groups can be changed in DungeonCanvas Dock global settings.
 
 Open the TileEditor Tab in the DungeonCanvas Dock.
 
-In the TileEditor Tab, you have multiple options.
+In the TileEditor Tab, you have multiple options. 
 1. Open the Tile Generator for Blob Sets. Place Accordingly and the plugin will generate tileset scenes 
 2. Open the Tile Generator for Edge Sets Place Accordingly and the plugin will generate tileset scenes 
 3. Place all tile scenes and autodetect bit mask based on physics collision and save the preset file
 4. Manually add bitmasks and save the preset file.
 
-For option 3 and 4, remember to select the correct tileset type from the bit mask editor before you save.
+For option 3 and 4, remember to select the correct tileset type from the bit mask editor before you save. If you are not using the auto-generation, then you will need to include the 'DUNGEON_CELL' group to your cell scene.
 
 Afterwards, reload the editor for the addon or add the preset from the tile palette to see the newly created preset. You can add assets to collections for general use and add door scenes to "Doors" collection.
 
@@ -267,3 +267,8 @@ You have the following (RuleTileMatch) nodes to match a rule:
 
 
 The following nodes will match the topmost group assigned to them otherwise defaults to 'dungeon cell'
+
+
+# Random Tips:
+1. If you have an auto tile set that doesn't have boundaries such as open pavement, you can temporarily add collision bodies to your cell scenes, run the autodetector and then remove the collision bodies after the tileset is created.
+2. You can add visual groups to control which mesh can be seen via the layer dock.
