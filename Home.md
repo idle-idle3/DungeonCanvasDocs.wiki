@@ -11,7 +11,8 @@ Currently, the addon works best with the main camera set to Top Orthogonal mode.
 * Layers Dock
 
 # Limitations
-This addon is intended for DungeonCrawling Games that use 3D cells on a 2D plane. All cells are drawn in the XZ plane (0 - Boundary). Y Dimension range is (Cell Size/2,Cell Size /2). Y Support is currently at the experimental stage so use with caution if you want to design full 3D levels.
+1. This addon is intended for DungeonCrawling Games that use 3D cells on a 2D plane. All cells are drawn in the XZ plane (0 - Boundary). Y Dimension range is (Cell Size/2,Cell Size /2). Y Support is currently at the experimental stage so use with caution if you want to design full 3D levels.
+2. There does not seem to be an API call to pull all group names from the project settings.
 
 
 
@@ -56,17 +57,17 @@ Afterwards, reload the editor for the addon or add the preset from the tile pale
 
 ## DungeonCanvas Dock
 
-#### Top Panel
+### Top Panel
 Settings Control
 <img width="1202" height="134" alt="dock1" src="https://github.com/user-attachments/assets/38162b67-cf77-4489-954b-c3e03bdeab75" />
 
-##### Cell Size
+#### Cell Size
 Cell Size controls all of the placement and grid logic within the project. This value is global and local cell size settings for scenes is not supported. 
 
-##### Height
+####Height
 Controls the placement of cells in the Y-Axis. Currently experimental. I recommended keeping this value at zero until further updates.
 
-##### Quick Preview
+#### Quick Preview
 Starts the current scene within a free pan camera view. More features will be added in the future. This addon is currently using the free look camera by adamviola https://github.com/adamviola/simple-free-look-camera
 
 The scene file is located at res://addons/custom_dock/camera_preview/quick_scene_preview.tscn if you want to make more modifications.
@@ -274,11 +275,10 @@ You have the following (RuleTileMatch) nodes to match a rule:
 ## Input
 * Single Tile Match - Used for Input/Output. Returns True if the Child Scene of the cell matches. This node is optional but can used if better clarity.
 * Any Tile Match - Used for Input. Returns True if there exists a cell with the defined group
-* Empty Tile Match - Used for Input. Returns True if an object does not exist for a group in its current location
+* Empty Tile Match - Used for Input. Returns True if an object does not exist for a group in its current location. IF used for output is used for clearing cells. By default it clears everything at its position, can be set to clear cell of a particular group.
 * Contains Tile - Used for Input. Returns True if the cell matches a child scene.
 ## Output
-* Clear Tile - Used for Output. Removes cell based on its position. By default it clears everything at its position, can be set to clear cell of a particular group.
-* Fill Tile - Used for Output. Continuously creates cells towards a given direction 
+* Fill Tile - Used for Output. Continuously creates cells towards a given direction until it hits a boundary.
 * Random Tile - Used for Output. Creates a copy of a random child cell.
 ## Decorator
 * Not Decorator Tile - Inverts an Input Rule Condition
