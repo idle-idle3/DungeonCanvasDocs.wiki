@@ -269,7 +269,6 @@ While you can place assets using the tile palette, you cannot freely transform o
 # Rule Matching
 * Create a new rule from the rule editor and then press edit rule to open the DungeonRuleEditor scene. You will need at least one RuleEditorBranch that starts with 'input' and 'output' in order for the automapper to work. Multiple inputs and outputs are allowed for easier organization and are processed by tree order. Nested branches are ignored. The Automapper accepts inputs of RuleTileMatch and creates the outputs if the input conditions are valid. Rules are based on the logic of the RuleTileMatch tile and its local position in the DungeonRuleEditor Scene. The class script adjusts opacity based on the currently selected branch.
 
-
 You have the following (RuleTileMatch) nodes to match a rule:
 
 ## Input
@@ -282,6 +281,10 @@ You have the following (RuleTileMatch) nodes to match a rule:
 * Random Tile - Used for Output. Creates a copy of a random child cell.
 ## Decorator
 * Not Decorator Tile - Inverts an Input Rule Condition
+
+
+## Processing Logic:
+After a tile is placed, the tile will be checked against all enabled rules until a rule matches. If a single rule matches, then the automapper stops and attempts to output the tiles found in the rule. If there are any existing cells at the output locations then the automap will not create the cells.
 
 
 The following nodes will match the topmost group assigned to them otherwise defaults to 'dungeon cell'
