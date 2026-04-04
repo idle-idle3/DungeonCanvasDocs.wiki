@@ -1,14 +1,17 @@
 Welcome to the DungeonCanvasDocs wiki!
 
 # Features List
-This addon contains 4 docks. Recommended to use this addon with two monitors. Recommended to use this plugin in Top Orthogonal mode. (Num Pad 7)
+This addon contains 4 docks. Recommended to use this addon with two monitors due to space limitations with the editor. The main purpose of this addon is to allow level creation within the editor directly with .tscn files instead of doing replacement from 2d to 3d.
+
+Currently, the addon works best with the main camera set to Top Orthogonal mode. (Num Pad 7)
+
 * DungeonCanvas Dock
 * Rules Dock
 * Tile Palette Dock
 * Layers Dock
 
 # Limitations
-This addon is intended for DungeonCrawling Games that use 2D tiles in a 3D space. All cells are drawn in the XZ plane (0 - Boundary)
+This addon is intended for DungeonCrawling Games that use 2D tiles in a 3D space. All cells are drawn in the XZ plane (0 - Boundary). Y Dimension range is (Cell Size/2,Cell Size /2)
 
 
 
