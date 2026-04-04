@@ -1,7 +1,7 @@
 Welcome to the DungeonCanvasDocs wiki!
 
 # Features List
-This addon contains 4 docks. Recommended to use this addon with two monitors due to space limitations with the editor. The main purpose of this addon is to allow level creation within the editor directly with .tscn files instead of doing replacement from 2d to 3d.
+This addon contains 4 docks. Recommended to use this addon with two monitors due to space limitations with the editor. The main purpose of this addon is to allow level creation within the editor directly with .tscn files instead of doing replacement from 2d to 3d. In addition, the addon heavily uses groups to control the visualization and manipulation to control scenes. It is recommended to add "DUNGEON_CELL" to your projects groups if you want to easily remove groups from your project later.
 
 Currently, the addon works best with the main camera set to Top Orthogonal mode. (Num Pad 7)
 
