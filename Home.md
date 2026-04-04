@@ -11,7 +11,7 @@ Currently, the addon works best with the main camera set to Top Orthogonal mode.
 * Layers Dock
 
 # Limitations
-This addon is intended for DungeonCrawling Games that use 2D tiles in a 3D space. All cells are drawn in the XZ plane (0 - Boundary). Y Dimension range is (Cell Size/2,Cell Size /2)
+This addon is intended for DungeonCrawling Games that use 3D cells on a 2D plane. All cells are drawn in the XZ plane (0 - Boundary). Y Dimension range is (Cell Size/2,Cell Size /2). Y Support is currently at the experimental stage so use with caution if you want to design full 3D levels.
 
 
 
@@ -22,9 +22,9 @@ Please configure
 
 
 # Getting Started:
-This tool extensively uses Wang Tilesets so you will need to first create a tileset in order to begin. The addon primarily works with .tscn files and no other formats. Groups are extensively used in the project. The most important group is DUNGEON_CELL as that allows addon to determine what is a cell. The name of core system groups can be changed in DungeonCanvas Dock global settings.
+This tool extensively uses Wang Tilesets so you will need to first create a tileset with the addon in order to begin. The addon primarily works with .tscn files and no other formats.
 
-Open the TileEditor Tab in the DungeonCanvas Dock.
+The fastest way is to automatically generate all of the necessary tiles by preparing a separated mesh into floor,corner, and edge pieces and then let the autogeneration tool handle the rest.. Look at the /demos folder to find an example. You can include more scenes if you require the variation. All created cells should have the "DUNGEON_CELL" group in order for the addon to function. The name of "DUNGEON_CELL" can be configured in the global settings.
 
 In the TileEditor Tab, you have multiple options. 
 1. Open the Tile Generator for Blob Sets. Place Accordingly and the plugin will generate tileset scenes 
@@ -35,6 +35,21 @@ In the TileEditor Tab, you have multiple options.
 For option 3 and 4, remember to select the correct tileset type from the bit mask editor before you save. If you are not using the auto-generation, then you will need to include the 'DUNGEON_CELL' group to your cell scene.
 
 Afterwards, reload the editor for the addon or add the preset from the tile palette to see the newly created preset. You can add assets to collections for general use and add door scenes to "Doors" collection.
+
+
+# Edge Set
+## Pros
+* Requires 16 Tiles
+## Cons
+* Produces corners with messing edges
+* Difficult to tell apart cells in in Orthogonal mode view; NEed to create minimap meshes to help
+
+# Blob Set
+## Pros
+* Easiest to work with
+## Cons
+* Requires 47 Tiles
+
 
 
 # Docks
@@ -69,7 +84,7 @@ Update the names of the core groups that project uses. Press apply changes to up
 Set search paths for where the addon should look for files.
 
 ### Working Direction Path
-Addon uses a whitelist approach for painting. The plugin will be disabled for files that are located outside of the whitelist. You can add more than one search directory but cannot have any empty directories.
+Addon uses a whitelist approach for painting. The plugin will be disabled for files that are located outside of the whitelist. You can add more than one search directory but cannot have any empty directories. The default whitelist path is 'res://workspace/
 
 ### Add Tileset Path
 Path for searching tilesets. You can add more than one search directory but cannot have any empty directories.
@@ -239,14 +254,14 @@ Tileset files are saved to the tile path found in global settings. You will need
 A control panel for the rules used for the automapper. You can disable, enable or move rule collections around. See Rules for more information regarding matching options.
 
 # Layers
-A control panel for the groups used in the project. You can adjust opacity, visible and lock all cells within the group. Any non-system groups cells can be added here. Note: This panel is global across the workspace and cannot be set locally. Deleted layers will not affect any cells. Layers contains a utility to tell if there are multiple cells that are existing in the scene at the same location.
+A control panel for the groups used in the project. You can adjust opacity, visible and lock all cells within the group. Any non-system groups cells can be added here. Note: This panel is global across the workspace and cannot be set locally. Deleted layers will not affect any cells. Layers contains a utility to tell if there are multiple cells that are existing in the scene at the same location. Layers can be set to be a data layer where it will not be considered for rule matching. Rule matching uses the group names from the layer system
 
 # TilePalette
 A control panel for managing cell painting Options.
 * Tileset: Displays all tilesets found with the project. The active tab represents the current selected scene.
 * Doors: This is a special collection that is used by the door convert. The selected cell is used for that utility.
 * Collections: Randomly assorted scene files go here.
-* Group: A special option that allows easy assignment of groups to nodes.
+* Group: A special option that allows easy assignment of groups to nodes./ Enable the erase option in paint brush to allow group erasing
 
 While you can place assets using the tile palette, you cannot freely transform objects on the cell as it will always be on the center. It is recommended to use a separate asset placer addon for that purpose.
 
@@ -271,7 +286,3 @@ You have the following (RuleTileMatch) nodes to match a rule:
 
 The following nodes will match the topmost group assigned to them otherwise defaults to 'dungeon cell'
 
-
-# Random Tips:
-1. If you have an auto tile set that doesn't have boundaries such as open pavement, you can temporarily add collision bodies to your cell scenes, run the autodetector and then remove the collision bodies after the tileset is created.
-2. You can add visual groups to control which mesh can be seen via the layer dock.
